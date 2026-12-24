@@ -49,6 +49,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #hint{flex:1 1 190px;margin:0;padding:6px 12px;background:#cdeee6;font-size:calc(var(--f)*.92);line-height:1.2}
 #foot .acts{flex:1 1 170px;margin:0;gap:10px}
 .land[data-m=party] #pic{display:none}
+#carta .car{width:1.8em;height:1.8em;margin:-.3em 0;vertical-align:-.5em;image-rendering:pixelated;filter:drop-shadow(0 0 7px #ffd84a99)}#carta span .car{animation:oi .9s cubic-bezier(.3,1.7,.5,1) both,balanco 2.6s 1s ease-in-out infinite}
+@keyframes oi{from{transform:scale(0) rotate(-50deg)}}@keyframes balanco{50%{transform:rotate(9deg) translateY(-2px)}}
 #letter{position:absolute;z-index:1;left:20px;right:20px;top:58px;bottom:calc(var(--k)*132);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;text-align:center}
 .land #letter{left:calc(var(--k)*128);right:22px;top:46px;bottom:16px;align-items:flex-start;text-align:left}
 #game:not([data-m=carta],[data-m=final]) #letter,#game:is([data-m=carta],[data-m=forja],[data-m=final]) #talk,#game[data-m=mix] #tabs button{display:none}
@@ -495,13 +497,23 @@ function deliver(){const i=st.done;S.ok();st.done++;save();base();if(!calm)fly={
  acts([st.done<cfg.items.length?'Próximo papel':'O que vem agora?',()=>{S.tap();show();$('panel').focus({preventScroll:true})},'go'])}
 function merge(){setMode('mix');S.mix();pic();acts();say('','As peças estão subindo... girando no ar... olha só!');after(carta,calm?900:MIX)}
 /* A mensagem: aparece bem devagar, à noite, e o céu vai clareando até o resultado */
-const CARTA=['Você ainda não sabe se as coisas para o ano que vem vão dar certo...\nEu tenho certeza que vão!','Tenho muito orgulho de você e espero que seja muito feliz no caminho que decidiu trilhar 🙂','Espero que isso possa te ajudar...'];
+const CARTA=['Você ainda não sabe se as coisas para o ano que vem vão dar certo...\nEu tenho certeza que vão!','Tenho muito orgulho de você e espero que seja muito feliz no caminho que decidiu trilhar\u00a0🙂','Espero que isso possa te ajudar...'];
 const ACORDES=[[220,262,330,440],[175,262,349,440],[262,330,392,523],[196,294,392,494],[175,262,349,523],[196,294,392,587],[262,392,523,659]];
 let parte=0;
+/* A carinha da mensagem, desenhada ponto por ponto no lugar do emoji */
+const carinha=(()=>{const q=sheet(36,36),{R,D}=q;
+ for(let y=0;y<36;y++)for(let x=0;x<36;x++){const d=Math.hypot(x-17.5,y-17.5);if(d>16.6)continue;if(d>15.4){R(x,y,1,1,y>22?'#a84f1f':'#c9742a');continue}
+  const l=Math.hypot(x-12,y-9)/25;R(x,y,1,1,l<.2?'#fff6b8':l<.38?'#ffec84':l<.62?'#ffdc55':l<.8?'#ffc93c':l<.93?'#ffb133':'#f7962e')}
+ for(const[x,y,w]of[[9,4,6],[7,5,4],[6,6,3],[5,8,2]])R(x,y,w,1,'#fffde6'); // brilho
+ for(const x of[6.5,28.5]){D(x,22,3.4,'#ffad6b',2.3);D(x,22,2.6,'#ff8a80',1.6);R(x-1.5,21,1,1,'#ffc9bd')} // bochechas
+ for(const x of[11.5,23.5]){D(x,15.5,3.6,'#43203a',4.6);D(x,18,2.4,'#8e4a6b',1.9);R(x-1.5,12,2,3,'#fff');R(x-2.5,13,4,1,'#fff');R(x+1.5,17,1,2,'#ffe3ee')} // olhos redondos e brilhantes
+ for(const[x,y,w]of[[12,23,2],[13,24,2],[14,25,3],[16,26,4],[19,25,3],[21,24,2],[22,23,2]])R(x,y,w,2,'#7a2a3c'); // sorriso doce
+ return q.c.toDataURL()})();
+function escreve(el,txt){const l=[];txt.split('🙂').forEach((t,k)=>{if(k){const m=new Image();m.src=carinha;m.alt='carinha sorrindo';m.className='car';l.push(m)}l.push(t)});el.replaceChildren(...l)}
 function carta(){setMode('carta');parte=0;const p=$('carta');let prox=0,ac0=0;
  const musica=()=>{if(now()<prox)return;const c=ACORDES[ac0++%ACORDES.length];prox=now()+4300;beep([0,1,2,3,2,1].map((k,i)=>[c[k],i*.7,2]),'triangle',.04+ac0*.003);beep([[c[0]/2,0,4]],'sine',.055+ac0*.004)};
- const fala=k=>{parte=k;const l=[...CARTA[k]],a=document.createElement('span'),b=document.createElement('i');let n=0;b.textContent=l.join('');p.replaceChildren(a,b);p.classList.remove('off');
-  const letra=()=>{musica();n++;a.textContent=l.slice(0,n).join('');b.textContent=l.slice(n).join('');
+ const fala=k=>{parte=k;const l=[...CARTA[k]],a=document.createElement('span'),b=document.createElement('i');let n=0;escreve(b,l.join(''));p.replaceChildren(a,b);p.classList.remove('off');
+  const letra=()=>{musica();n++;escreve(a,l.slice(0,n).join(''));escreve(b,l.slice(n).join(''));
    if(n<l.length)return after(letra,l[n]=='\n'?1700:l[n-1]=='.'?420:l[n-1]=='\n'?500:90);
    if(k<CARTA.length-1)after(()=>{p.classList.add('off');after(()=>fala(k+1),1500)},3200);
    else after(()=>{p.classList.add('off');after(forja,1300)},4200)};
