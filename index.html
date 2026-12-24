@@ -57,8 +57,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #game[data-m=final] #letter{justify-content:flex-start;gap:0}
 .land[data-m=final] #letter{left:calc(var(--k)*76);right:0;top:auto;bottom:calc(var(--k)*3);align-items:center;text-align:center}
 #game[data-m=final] #carta{max-width:none;padding:0 12px;font-size:clamp(20px,min(7.4vh,5.6vw),36px);line-height:1.1;text-shadow:0 3px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
-#carta b{display:block;font-weight:400;font-size:1.6em;line-height:1;color:#ffe14d}
-#game[data-m=final] #carta>*{animation:surge 1.6s 1.4s both}#game[data-m=final] #carta>span{display:block;animation-delay:3.6s}@keyframes surge{from{opacity:0}}
+#game[data-m=final] #carta>span{display:block;animation:surge 1.6s 2s both}@keyframes surge{from{opacity:0}}
 #carta{margin:0;max-width:20em;white-space:pre-line;font-size:clamp(25px,min(8.6vh,7.4vw),46px);line-height:1.25;color:#fff5e1;text-shadow:0 3px 0 #17112f;transition:opacity 1.1s}
 #carta i{visibility:hidden;font-style:normal}#carta.off{opacity:0}
 @media(max-height:360px){#panel{padding:8px 12px 12px}#foot{margin-top:8px}#foot button{min-height:42px;padding:4px 12px;font-size:20px}#talk{top:4px}}
@@ -564,7 +563,7 @@ const obra=()=>grande[cfg.final]||fin[cfg.final];
 let feito=sheet(1,1),bl=1;
 let pts=[],alvoF='';
 function palco(){const o=obra(),x0=land?duo()+76:0,w=LW-x0,h=land?LH-36:LH-180,z=Math.max(1,Math.min(2,Math.floor(Math.min((w-6)/o.width,(h+6)/o.height))));
- return{o,z,X:Math.round(x0+w/2),Y:Math.round(land?h/2+2:LH-122-Math.max(30,o.height*z/2)-4)}}
+ return{o,z,X:Math.round(x0+w/2),Y:Math.round(land?(cfg.msg?h/2+2:LH/2-3):LH-122-Math.max(30,o.height*z/2)-4)}}
 function moldes(o){if(alvoF==cfg.final)return;alvoF=cfg.final;pts=[];const w=o.width,h=o.height,a=o.getContext('2d').getImageData(0,0,w,h).data;bl=w>90?2:1; // desenho grande: blocos de 2x2, para o celular dar conta
  for(let y=0;y<h;y+=bl)for(let x=0;x<w;x+=bl){let i=-1;for(let b=0;b<bl*bl;b++){const n=((y+(b>>1))*w+x+(b&1))*4;if(a[n+3]>99){i=n;break}}if(i<0)continue;const n=pts.length;pts.push({x:x-w/2,y:y-h/2,c:`rgb(${a[i]},${a[i+1]},${a[i+2]})`,j:n%6,s:(n*.6180339)%1,q:(n*.7548777)%1,d:(x/w*.65+(1-y/h)*.35)})}}
 function forja(){moldes(obra());feito=sheet(obra().width,obra().height);for(const p of pts)p.ok=false;$('carta').replaceChildren();setMode('forja');
@@ -573,7 +572,7 @@ function forja(){moldes(obra());feito=sheet(obra().width,obra().height);for(cons
  for(let q=0,k=0;q<13.4;k++){const u=q/13.4,f=esc[Math.floor((k%5)+u*5)%10]*(u>.62?1.122:1);(u<.4?a:u<.75?b:c).push([f,q,.5]);q+=.34-u*.24}
  beep(a,'triangle',.035);beep(b,'triangle',.05);beep(c,'triangle',.07);beep([[55,0,7],[82,5,6],[110,8.6,5.4],[165,11,3]],'sine',.09);after(chega,FT.fim)}
 function chega(){st.end=true;save();S.win();beep([[262,0,3.5],[330,0,3.5],[392,0,3.5],[523,.1,4]],'triangle',.06);party()}
-function final(){setMode('final');const b=document.createElement('b'),m=document.createElement('span');b.textContent=FINALS[cfg.final][0]+'!';m.textContent=cfg.msg;$('carta').classList.remove('off');$('carta').replaceChildren(b,...(cfg.msg?[m]:[]))}
+function final(){setMode('final');const m=document.createElement('span');m.textContent=cfg.msg;$('carta').classList.remove('off');$('carta').replaceChildren(...(cfg.msg?[m]:[]))}
 const vai=(e,a,b)=>Math.max(0,Math.min(1,(e-a)/(b-a))),suave=p=>p*p*(3-2*p);
 // um ponto do fio de energia j, na posição s, com o giro g
 function fio(j,s,g,R){const a=s*6.283;return[Math.cos(a+g+j)*R*(.78+.3*Math.sin(a*3+g*1.7+j*2)),Math.sin(a*2+g*1.25+j*1.1)*R*.5+Math.cos(a+g*.8+j*2.1)*R*.32]}
