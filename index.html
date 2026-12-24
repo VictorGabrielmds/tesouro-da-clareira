@@ -495,7 +495,7 @@ function deliver(){const i=st.done;S.ok();st.done++;save();base();if(!calm)fly={
  acts([st.done<cfg.items.length?'Próximo papel':'O que vem agora?',()=>{S.tap();show();$('panel').focus({preventScroll:true})},'go'])}
 function merge(){setMode('mix');S.mix();pic();acts();say('','As peças estão subindo... girando no ar... olha só!');after(carta,calm?900:MIX)}
 /* A mensagem: aparece bem devagar, à noite, e o céu vai clareando até o resultado */
-const CARTA=['Você ainda não sabe se as coisas para o ano que vem vão dar certo...\nEu tenho certeza!','Tenho muito orgulho de você e espero que seja muito feliz no caminho que decidiu trilhar 🙂','Espero que isso possa te ajudar...'];
+const CARTA=['Você ainda não sabe se as coisas para o ano que vem vão dar certo...\nEu tenho certeza que vão!','Tenho muito orgulho de você e espero que seja muito feliz no caminho que decidiu trilhar 🙂','Espero que isso possa te ajudar...'];
 const ACORDES=[[220,262,330,440],[175,262,349,440],[262,330,392,523],[196,294,392,494],[175,262,349,523],[196,294,392,587],[262,392,523,659]];
 let parte=0;
 function carta(){setMode('carta');parte=0;const p=$('carta');let prox=0,ac0=0;
