@@ -435,7 +435,7 @@ function drawIntro(t){const e=t-actAt,gy=LH-60,base=LH-34-FEET,i=PH.indexOf(act)
 function scene(name,txt,ms,next,btn){act=name;actAt=now();$('skip').hidden=name=='open';say('',txt);acts(...(btn?[[btn,next,'go']]:[]));if(ms)after(next,ms)}
 function intro(){const n=nome();setMode('intro');pic();$('hint').hidden=true;S.sad();
  const steps=[
-  ['walk',n+' caminhava sozinha por uma clareira, meio triste e perdida...',6400],
+  ['walk',n+' caminhava sozinha por aí, pensando no que fazer...',6400],
   ['lost','“Que lugar é este? Acho que me perdi...”',4400],
   ['flash','De repente, um clarão!',2700,S.flash],
   ['meteor','Uma bola de fogo cruzou o céu...',1950,S.fall],
